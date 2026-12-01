@@ -4,7 +4,7 @@ import { calculerFlute } from '../moteur/index.js';
 import { typesFlutes } from '../config/types-flutes.js';
 import { gammes } from '../config/gammes.js';
 import { presets } from '../config/presets.js';
-import { toniques, nomDeNote, parametresDeLaSaisie, ajusterDiametres, mm } from './logique.js';
+import { toniques, nomDeNote, parametresDeLaSaisie, ajusterDiametres, mm, perceConseillee, appliquerProposition } from './logique.js';
 import { listerProjets, enregistrerProjet, supprimerProjet, nouvelId } from './stockage.js';
 
 const $ = (id) => document.getElementById(id);
@@ -86,6 +86,11 @@ function lireSaisie(evenement) {
 // ---------- Calcul et résultat ----------
 function calculer() {
   const zone = $('resultat');
+  try {
+    $('perceConseil').textContent = `Perce conseillée pour cette flûte : ${mm(perceConseillee(saisie))} mm.`;
+  } catch {
+    $('perceConseil').textContent = '';
+  }
   let r;
   try {
     r = calculerFlute(parametresDeLaSaisie(saisie));
@@ -203,7 +208,23 @@ $('preset').addEventListener('change', () => {
   afficherSaisie(); calculer();
 });
 
-$('feuille').addEventListener('input', (e) => { if (e.target.id !== 'preset') lireSaisie(e); });
+// Proposer la perce et les diamètres des trous, pour partir de valeurs sans erreur.
+$('proposer').addEventListener('click', () => {
+  try {
+    const { saisie: nouvelle, message } = appliquerProposition(saisie);
+    saisie = nouvelle;
+    afficherSaisie(); calculer();
+    $('proposition').textContent = message;
+  } catch (e) {
+    $('proposition').textContent = `Proposition impossible : ${e.message}`;
+  }
+});
+
+$('feuille').addEventListener('input', (e) => {
+  if (e.target.id === 'preset') return;
+  $('proposition').textContent = '';
+  lireSaisie(e);
+});
 
 // ---------- Démarrage ----------
 saisie = depuisPreset(presets[0]);
