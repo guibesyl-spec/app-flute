@@ -21,7 +21,7 @@ node --test
 
 | Dossier | Contenu |
 | --- | --- |
-| `docs/` | Cahier des charges |
+| `docs/` | Cahier des charges, formules du moteur (`formules.md`) |
 | `moteur/` | Calcul des trous, sans lien avec l'écran |
 | `config/` | Constantes, types de flûtes, gammes, presets, forets |
 | `ecrans/` | Interface |
