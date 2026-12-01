@@ -12,6 +12,15 @@ Pour l'instant, l'appli n'affiche qu'un titre.
 - **Sur téléphone Android (aperçu)** : l'appli est mise en ligne avec GitHub Pages à l'adresse https://guibesyl-spec.github.io/app-flute/ . On l'ouvre dans Chrome sur le téléphone. Chaque modification fusionnée dans `main` apparaît en ligne quelques minutes plus tard. (Le fichier vide `.nojekyll` sert à ce que GitHub publie les fichiers tels quels, sans les transformer.)
 - **Sur téléphone Android (vraie appli)** : plus tard, l'appli sera emballée en fichier `.apk` avec Capacitor.
 
+## Imprimer le plan d'une flûte
+
+Le bouton **Plan PDF** (en haut de la feuille de calcul) ouvre l'impression du navigateur avec :
+
+- page 1 : la fiche (réglages, tableau des trous avec leurs cotes, remarques, vue d'ensemble à l'échelle) ;
+- pages suivantes : le **gabarit 1:1**, en bandes à découper et coller bout à bout.
+
+Pour un fichier PDF, choisir l'imprimante « Enregistrer au format PDF ». Pour que le gabarit soit juste, imprimer en **taille réelle (100 %)** et vérifier à la règle la barre de contrôle de 100 mm. Les réglages (largeur des bandes, recouvrement…) sont dans `config/plan.js`.
+
 ## Lancer les tests
 
 ```
