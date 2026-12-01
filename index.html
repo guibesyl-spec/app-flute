@@ -3,23 +3,68 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
   <title>App flûtes</title>
-  <style>
-    /* Contraste élevé pour l'atelier, aucune police venant d'internet */
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #000;
-      color: #fff;
-      font-family: system-ui, sans-serif;
-    }
-    h1 { font-size: 2.5rem; }
-  </style>
+  <link rel="stylesheet" href="ecrans/style.css">
 </head>
 <body>
-  <h1>App flûtes</h1>
+  <header>
+    <h1>Feuille de calcul</h1>
+    <button id="enregistrer" class="petit">Enregistrer</button>
+  </header>
+  <main id="feuille">
+    <section>
+      <h2>Flûte</h2>
+      <label>Nom du projet <input id="nom" type="text"></label>
+      <label>Partir d'un preset <select id="preset"></select></label>
+      <label>Type de flûte <select id="type"></select></label>
+      <div class="grille">
+        <label>Tonalité <select id="tonique"></select></label>
+        <label>Octave <select id="octave"></select></label>
+        <label>Diapason (Hz) <input id="diapason" type="number" inputmode="decimal" step="1"></label>
+        <label>Température (°C) <input id="temperature" type="number" inputmode="decimal" step="1"></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Gamme et trous</h2>
+      <label>Gamme <select id="gamme"></select></label>
+      <label id="bloc-libre" class="cache">Gamme libre (demi-tons au-dessus de la fondamentale)
+        <input id="gammeLibre" type="text" inputmode="decimal" placeholder="2 4 5 7 9 11">
+      </label>
+      <label>Nombre de trous <select id="nbTrous"></select></label>
+      <p class="aide">Diamètre de chaque trou (mm), du plus bas (près du bout) au plus haut.</p>
+      <div id="diametres" class="trous"></div>
+    </section>
+
+    <section>
+      <h2>Tube</h2>
+      <label>Perce (mm) <input id="perce" type="text" inputmode="decimal"></label>
+      <p class="aide">Un diamètre (ex. 19), ou pour le bambou des points « position:diamètre » mesurés depuis l'embouchure (ex. 0:21, 150:20, 300:19).</p>
+      <div class="grille">
+        <label>Paroi (mm) <input id="paroi" type="number" inputmode="decimal" step="0.1"></label>
+        <label>Main <select id="main"><option value="petite">Petite</option><option value="moyenne">Moyenne</option><option value="grande">Grande</option></select></label>
+      </div>
+      <div id="emb-lateral" class="grille">
+        <label>Embouchure Ø (mm) <input id="embDiametre" type="number" inputmode="decimal" step="0.1"></label>
+      </div>
+      <div id="emb-fenetre" class="grille">
+        <label>Fenêtre longueur (mm) <input id="embLongueur" type="number" inputmode="decimal" step="0.1"></label>
+        <label>Fenêtre largeur (mm) <input id="embLargeur" type="number" inputmode="decimal" step="0.1"></label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Résultat</h2>
+      <div id="resultat"></div>
+    </section>
+
+    <section>
+      <h2>Mes projets</h2>
+      <button id="nouveau" class="secondaire">Nouveau projet</button>
+      <ul id="projets" class="projets"></ul>
+    </section>
+  </main>
+  <script type="module" src="ecrans/feuille.js"></script>
 </body>
 </html>

@@ -1,0 +1,45 @@
+/* Feuille de calcul : contraste élevé, gros champs, pensé pour un téléphone à l'atelier. Aucune police externe. */
+:root {
+  --fond: #000; --carte: #141414; --bord: #555; --texte: #fff; --doux: #c8c8c8;
+  --accent: #ffd400; --vert: #3ddc84; --orange: #ff9f1a; --rouge: #ff4d4d;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 18px/1.4 system-ui, sans-serif; }
+header { position: sticky; top: 0; z-index: 2; background: var(--fond); border-bottom: 2px solid var(--accent); padding: 10px 16px; display: flex; gap: 8px; align-items: center; }
+header h1 { font-size: 1.25rem; margin: 0; flex: 1; }
+main { padding: 12px 16px 48px; max-width: 760px; margin: 0 auto; }
+section { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 14px; margin: 0 0 14px; }
+h2 { font-size: 1.1rem; margin: 0 0 10px; color: var(--accent); }
+label { display: block; font-size: 0.95rem; color: var(--doux); margin: 0 0 10px; }
+.grille { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+input, select, button { font: inherit; color: var(--texte); background: #000; border: 2px solid var(--bord); border-radius: 10px; min-height: 52px; padding: 8px 12px; width: 100%; margin-top: 4px; }
+input:focus, select:focus { outline: 3px solid var(--accent); border-color: var(--accent); }
+button { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; cursor: pointer; }
+button.secondaire { background: #000; color: var(--texte); border-color: var(--bord); }
+button.petit { min-height: 44px; padding: 6px 10px; width: auto; margin: 0; }
+.trous { display: grid; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 8px; }
+.trous label { margin: 0; }
+.resume { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.resume div { background: #000; border: 1px solid var(--bord); border-radius: 10px; padding: 8px; text-align: center; }
+.resume b { display: block; font-size: 1.35rem; color: var(--texte); }
+.resume span { font-size: 0.8rem; color: var(--doux); }
+.erreur { border: 2px solid var(--rouge); color: var(--rouge); border-radius: 10px; padding: 10px; font-weight: 700; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 3px; text-align: right; border-bottom: 1px solid #333; }
+th { font-size: 0.8rem; color: var(--doux); font-weight: 600; }
+td:first-child, th:first-child { text-align: left; }
+td.note { text-align: left; font-weight: 700; }
+td.note small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--doux); }
+td.pos { font-size: 1.2rem; font-weight: 800; color: var(--accent); }
+.pastille { display: inline-block; width: 18px; height: 18px; border-radius: 50%; vertical-align: middle; }
+.vert { background: var(--vert); } .orange { background: var(--orange); } .rouge { background: var(--rouge); }
+tr.messages td { text-align: left; font-size: 0.9rem; color: var(--doux); border-bottom: 1px solid #333; padding-top: 0; }
+tr.messages td p { margin: 2px 0 0 26px; }
+tr.messages td p.rouge-t { color: var(--rouge); } tr.messages td p.orange-t { color: var(--orange); }
+.schema { width: 100%; height: auto; display: block; margin-top: 12px; }
+.projets { list-style: none; margin: 0; padding: 0; }
+.projets li { display: flex; gap: 6px; align-items: center; padding: 8px 0; border-bottom: 1px solid #333; }
+.projets li span { flex: 1; overflow-wrap: anywhere; }
+.aide { font-size: 0.85rem; color: var(--doux); margin: -4px 0 10px; }
+.cache { display: none; }
