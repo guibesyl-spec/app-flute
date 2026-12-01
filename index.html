@@ -6,10 +6,12 @@
   <meta name="theme-color" content="#000000">
   <title>App flûtes</title>
   <link rel="stylesheet" href="ecrans/style.css">
+  <link rel="stylesheet" href="ecrans/plan.css">
 </head>
 <body>
   <header>
     <h1>Feuille de calcul</h1>
+    <button id="plan-pdf" class="petit secondaire">Plan PDF</button>
     <button id="enregistrer" class="petit">Enregistrer</button>
   </header>
   <main id="feuille">
@@ -65,6 +67,8 @@
       <ul id="projets" class="projets"></ul>
     </section>
   </main>
+  <!-- Plan imprimable : rempli au moment d'imprimer, visible seulement sur le papier (ecrans/plan.css). -->
+  <div id="plan"></div>
   <script type="module" src="ecrans/feuille.js"></script>
 </body>
 </html>
