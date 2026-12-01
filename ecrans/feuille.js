@@ -5,6 +5,7 @@ import { typesFlutes } from '../config/types-flutes.js';
 import { gammes } from '../config/gammes.js';
 import { presets } from '../config/presets.js';
 import { toniques, nomDeNote, parametresDeLaSaisie, ajusterDiametres, mm, perceConseillee, appliquerProposition } from './logique.js';
+import { planHtml } from './plan.js';
 import { listerProjets, enregistrerProjet, supprimerProjet, nouvelId } from './stockage.js';
 
 const $ = (id) => document.getElementById(id);
@@ -13,8 +14,9 @@ const options = (select, liste) => {
 };
 const echapper = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// La saisie en cours (un projet).
+// La saisie en cours (un projet), et le dernier résultat calculé (null si la saisie est incomplète).
 let saisie;
+let dernierResultat = null;
 
 function depuisPreset(p) {
   return {
@@ -92,8 +94,12 @@ function calculer() {
     $('perceConseil').textContent = '';
   }
   let r;
+  dernierResultat = null;
+  $('plan-pdf').disabled = true;
   try {
     r = calculerFlute(parametresDeLaSaisie(saisie));
+    dernierResultat = r;
+    $('plan-pdf').disabled = false;
   } catch (e) {
     zone.innerHTML = `<p class="erreur">${echapper(e.message)}</p>`;
     return;
@@ -190,6 +196,17 @@ $('enregistrer').addEventListener('click', async () => {
   $('enregistrer').textContent = 'Enregistré ✓';
   setTimeout(() => { $('enregistrer').textContent = 'Enregistrer'; }, 1500);
   afficherProjets();
+});
+
+// Plan PDF : on remplit le plan, puis on ouvre l'impression du navigateur (choisir « Enregistrer en PDF »).
+// Le titre de la page devient le nom proposé pour le fichier PDF.
+$('plan-pdf').addEventListener('click', () => {
+  if (!dernierResultat) return;
+  $('plan').innerHTML = planHtml(saisie, dernierResultat);
+  const titre = document.title;
+  document.title = `Plan - ${saisie.nom || 'flûte'}`;
+  window.addEventListener('afterprint', () => { document.title = titre; }, { once: true });
+  window.print();
 });
 
 $('nouveau').addEventListener('click', () => {

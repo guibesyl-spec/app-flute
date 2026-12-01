@@ -45,3 +45,4 @@ tr.messages td p.rouge-t { color: var(--rouge); } tr.messages td p.orange-t { co
 .cache { display: none; }
 #proposer { margin-top: 12px; }
 .proposition:not(:empty) { margin: 8px 0 0; padding: 8px 10px; border-left: 4px solid var(--accent); color: var(--texte); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
