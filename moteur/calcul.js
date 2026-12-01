@@ -10,6 +10,8 @@ import {
 } from './formules.js';
 
 const ORDRE_STATUT = { vert: 0, orange: 1, rouge: 2 };
+// Nombre au format français : 27.84 → « 27,8 ».
+const fr = (x, decimales = 1) => x.toFixed(decimales).replace('.', ',');
 const pire = (a, b) => (ORDRE_STATUT[b] > ORDRE_STATUT[a] ? b : a);
 
 /**
@@ -90,7 +92,7 @@ export function calculerFlute(parametres, k = constantes) {
 
     if (resultat.diametresMinimaux[i] !== null) {
       trou.diametreMinimal = resultat.diametresMinimaux[i];
-      alerte('rouge', `Trou trop petit : il remonte trop haut et empêche le trou ${i + 2} de sonner. Il faut au moins ${trou.diametreMinimal.toFixed(1)} mm.`);
+      alerte('rouge', `Trou trop petit : il remonte trop haut et empêche le trou ${i + 2} de sonner. Il faut au moins ${fr(Math.ceil(trou.diametreMinimal * 10) / 10, 1)} mm.`);
     }
     if (resultat.impossibles[i]) {
       trou.impossible = true;
@@ -100,15 +102,15 @@ export function calculerFlute(parametres, k = constantes) {
     }
     const rapport = d / b;
     if (rapport < type.rapportTrouPerce.min || rapport > type.rapportTrouPerce.max) {
-      alerte('orange', `Rapport trou/perce de ${rapport.toFixed(2)}, hors des limites conseillées (${type.rapportTrouPerce.min} à ${type.rapportTrouPerce.max}).`);
+      alerte('orange', `Rapport trou/perce de ${fr(rapport, 2)}, hors des limites conseillées (${fr(type.rapportTrouPerce.min, 2)} à ${fr(type.rapportTrouPerce.max, 2)}).`);
     }
     if (type.controleCoupure) {
       if (trou.rapportCoupure > 1) alerte('rouge', 'Note du 2e registre au-dessus de la fréquence de coupure.');
       else if (trou.rapportCoupure > k.seuilCoupureOrange) alerte('orange', 'Note du 2e registre proche de la fréquence de coupure.');
     }
     if (ecartDessus !== null) {
-      if (ecartDessus > ecartMain) alerte('rouge', `Écart de ${ecartDessus.toFixed(1)} mm avec le trou du dessus, plus que la main (${ecartMain} mm).`);
-      else if (ecartDessus > k.seuilMainOrange * ecartMain) alerte('orange', `Écart de ${ecartDessus.toFixed(1)} mm avec le trou du dessus, proche de la limite de la main.`);
+      if (ecartDessus > ecartMain) alerte('rouge', `Écart de ${fr(ecartDessus, 1)} mm avec le trou du dessus, plus que la main (${ecartMain} mm).`);
+      else if (ecartDessus > k.seuilMainOrange * ecartMain) alerte('orange', `Écart de ${fr(ecartDessus, 1)} mm avec le trou du dessus, proche de la limite de la main.`);
     }
     return trou;
   });
