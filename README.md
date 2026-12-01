@@ -23,7 +23,7 @@ node --test
 | --- | --- |
 | `docs/` | Cahier des charges, formules du moteur (`formules.md`) |
 | `moteur/` | Calcul des trous, sans lien avec l'écran |
-| `config/` | Constantes, types de flûtes, gammes, presets, forets |
+| `config/` | Constantes, types de flûtes, bibliothèque de gammes, presets, forets |
 | `ecrans/` | Interface |
 | `tests/` | Tests automatiques |
 | `reference/` | Moteur de référence en Python et les 10 cas de test |

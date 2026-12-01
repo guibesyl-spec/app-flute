@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { calculerFlute, ecartCents, perceA, diametreEquivalentFenetre } from '../moteur/index.js';
+import { calculerFlute, notesDeLaGamme, ecartCents, perceA, diametreEquivalentFenetre } from '../moteur/index.js';
 import { cas, parametresDuCas } from './outils.js';
 const cas4 = cas.find((c) => c.id === 4);
 
@@ -66,4 +66,24 @@ test('fenêtre : diamètre de même surface', () => {
 
 test('type inconnu : message clair', () => {
   assert.throws(() => calculerFlute({ ...parametresDuCas(cas4), type: 'cornemuse' }), /Type de flûte inconnu/);
+});
+
+test('gamme au choix : une flûte bambou en Sol en Hijaz', () => {
+  const p = { ...parametresDuCas(cas.find((c) => c.id === 9)), gamme: 'hijaz' };
+  delete p.notesTrous;
+  const r = calculerFlute(p);
+  assert.deepEqual(r.trous.map((t) => t.demiTons - p.fondamentale), [1, 4, 5, 7, 8, 10]);
+  // Les trous montent bien vers l'embouchure.
+  r.trous.slice(1).forEach((t, i) => assert.ok(t.positionEmbouchure < r.trous[i].positionEmbouchure));
+});
+
+test('gamme trop courte pour le nombre de trous : message clair', () => {
+  assert.throws(() => notesDeLaGamme('akebono', 0, 6), /n'a que 5 notes pour 6 trous/);
+});
+
+test('toutes les gammes de la bibliothèque donnent des notes qui montent', async () => {
+  const { gammes } = await import('../config/gammes.js');
+  for (const [nom, g] of Object.entries(gammes)) {
+    g.intervalles.slice(1).forEach((x, i) => assert.ok(x > g.intervalles[i], nom));
+  }
 });

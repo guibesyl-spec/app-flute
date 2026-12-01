@@ -18,8 +18,9 @@ const pire = (a, b) => (ORDRE_STATUT[b] > ORDRE_STATUT[a] ? b : a);
  *   type: 'whistle' | 'naf' | 'irlandaise' | 'baroque' | 'fifre' | 'bambou',
  *   diapason: 440, temperature: 20 (°C),
  *   fondamentale: note de la flûte tous trous bouchés, en demi-tons depuis le La du diapason (Ré5 = 5, Ré4 = -7),
- *   notesTrous: (facultatif) note de chaque trou, du bas vers le haut, en demi-tons depuis le La ;
- *               sinon la gamme par défaut du type est utilisée,
+ *   gamme: (facultatif) nom d'une gamme de config/gammes.js ; sinon la gamme par défaut du type,
+ *   notesTrous: (facultatif, prioritaire sur gamme) note de chaque trou, du bas vers le haut, en demi-tons depuis le La
+ *               (gamme libre ; des valeurs décimales donnent des quarts de ton),
  *   diametresTrous: [mm, du trou le plus bas au plus haut],
  *   perce: diamètre en mm, ou liste de points [[position depuis l'embouchure, diamètre], ...],
  *   paroi: épaisseur en mm,
@@ -36,8 +37,7 @@ export function calculerFlute(parametres, k = constantes) {
   const { perce, paroi } = parametres;
   const diametres = parametres.diametresTrous;
   const nbTrous = diametres.length;
-  const notes = parametres.notesTrous
-    ?? gammes[type.gammeParDefaut].slice(0, nbTrous).map((i) => parametres.fondamentale + i);
+  const notes = parametres.notesTrous ?? notesDeLaGamme(parametres.gamme ?? type.gammeParDefaut, parametres.fondamentale, nbTrous);
   if (notes.length !== nbTrous) throw new Error('Il faut une note par trou.');
 
   const c = vitesseDuSon(temperature, k);
@@ -122,6 +122,16 @@ export function calculerFlute(parametres, k = constantes) {
     statut: trous.reduce((s, t) => pire(s, t.statut), 'vert'),
     trous,
   };
+}
+
+// Notes des trous d'après une gamme de la bibliothèque.
+export function notesDeLaGamme(nomGamme, fondamentale, nbTrous) {
+  const gamme = gammes[nomGamme];
+  if (!gamme) throw new Error(`Gamme inconnue : ${nomGamme}`);
+  if (gamme.intervalles.length < nbTrous) {
+    throw new Error(`La gamme « ${gamme.libelle} » n'a que ${gamme.intervalles.length} notes pour ${nbTrous} trous.`);
+  }
+  return gamme.intervalles.slice(0, nbTrous).map((i) => fondamentale + i);
 }
 
 // Un passage de placement des trous, du bas vers le haut.
