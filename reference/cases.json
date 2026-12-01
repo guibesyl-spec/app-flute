@@ -1,0 +1,835 @@
+[
+ {
+  "id": 1,
+  "name": "Tin whistle en Ré, PVC",
+  "fund": 5,
+  "holes_notes": [
+   7,
+   9,
+   10,
+   12,
+   14,
+   16
+  ],
+  "holes_d": [
+   7,
+   7.5,
+   6.5,
+   7,
+   7,
+   6
+  ],
+  "bore": 15,
+  "wall": 1.5,
+  "window": [
+   5,
+   10
+  ],
+  "T": 20,
+  "expected": {
+   "c": 343.42,
+   "f0": 587.33,
+   "Cemb": 25.47,
+   "Cend": 4.6,
+   "tube": 261.8,
+   "holes": [
+    {
+     "f": 659.26,
+     "x": 212.6,
+     "from_end": 49.2,
+     "gap_above": 22.9,
+     "fc": 1338,
+     "fc_ratio": 0.99
+    },
+    {
+     "f": 739.99,
+     "x": 189.7,
+     "from_end": 72.1,
+     "gap_above": 11.0,
+     "fc": 2141,
+     "fc_ratio": 0.69
+    },
+    {
+     "f": 783.99,
+     "x": 178.7,
+     "from_end": 83.1,
+     "gap_above": 27.8,
+     "fc": 2826,
+     "fc_ratio": 0.55
+    },
+    {
+     "f": 880.0,
+     "x": 150.9,
+     "from_end": 110.9,
+     "gap_above": 19.3,
+     "fc": 1862,
+     "fc_ratio": 0.95
+    },
+    {
+     "f": 987.77,
+     "x": 131.7,
+     "from_end": 130.1,
+     "gap_above": 22.0,
+     "fc": 2237,
+     "fc_ratio": 0.88
+    },
+    {
+     "f": 1108.73,
+     "x": 109.6,
+     "from_end": 152.2,
+     "gap_above": null,
+     "fc": 1901,
+     "fc_ratio": 1.17
+    }
+   ]
+  }
+ },
+ {
+  "id": 2,
+  "name": "Tin whistle en Do, laiton",
+  "fund": 3,
+  "holes_notes": [
+   5,
+   7,
+   8,
+   10,
+   12,
+   14
+  ],
+  "holes_d": [
+   7,
+   7.5,
+   6.5,
+   7,
+   7,
+   6
+  ],
+  "bore": 14,
+  "wall": 0.8,
+  "window": [
+   4.5,
+   9
+  ],
+  "T": 20,
+  "expected": {
+   "c": 343.42,
+   "f0": 523.25,
+   "Cemb": 15.17,
+   "Cend": 4.29,
+   "tube": 308.4,
+   "holes": [
+    {
+     "f": 587.33,
+     "x": 258.8,
+     "from_end": 49.6,
+     "gap_above": 28.5,
+     "fc": 1514,
+     "fc_ratio": 0.78
+    },
+    {
+     "f": 659.26,
+     "x": 230.4,
+     "from_end": 78.0,
+     "gap_above": 12.9,
+     "fc": 2165,
+     "fc_ratio": 0.61
+    },
+    {
+     "f": 698.46,
+     "x": 217.5,
+     "from_end": 90.9,
+     "gap_above": 29.5,
+     "fc": 2966,
+     "fc_ratio": 0.47
+    },
+    {
+     "f": 783.99,
+     "x": 188.0,
+     "from_end": 120.4,
+     "gap_above": 22.8,
+     "fc": 2047,
+     "fc_ratio": 0.77
+    },
+    {
+     "f": 880.0,
+     "x": 165.2,
+     "from_end": 143.2,
+     "gap_above": 23.3,
+     "fc": 2327,
+     "fc_ratio": 0.76
+    },
+    {
+     "f": 987.77,
+     "x": 141.9,
+     "from_end": 166.5,
+     "gap_above": null,
+     "fc": 2107,
+     "fc_ratio": 0.94
+    }
+   ]
+  }
+ },
+ {
+  "id": 3,
+  "name": "Tin whistle en Ré à 30 °C (effet température)",
+  "fund": 5,
+  "holes_notes": [
+   7,
+   9,
+   10,
+   12,
+   14,
+   16
+  ],
+  "holes_d": [
+   7,
+   7.5,
+   6.5,
+   7,
+   7,
+   6
+  ],
+  "bore": 15,
+  "wall": 1.5,
+  "window": [
+   5,
+   10
+  ],
+  "T": 30,
+  "expected": {
+   "c": 349.48,
+   "f0": 587.33,
+   "Cemb": 25.47,
+   "Cend": 4.6,
+   "tube": 267.0,
+   "holes": [
+    {
+     "f": 659.26,
+     "x": 217.1,
+     "from_end": 49.8,
+     "gap_above": 23.4,
+     "fc": 1354,
+     "fc_ratio": 0.97
+    },
+    {
+     "f": 739.99,
+     "x": 193.7,
+     "from_end": 73.3,
+     "gap_above": 11.2,
+     "fc": 2153,
+     "fc_ratio": 0.69
+    },
+    {
+     "f": 783.99,
+     "x": 182.5,
+     "from_end": 84.5,
+     "gap_above": 28.2,
+     "fc": 2849,
+     "fc_ratio": 0.55
+    },
+    {
+     "f": 880.0,
+     "x": 154.3,
+     "from_end": 112.7,
+     "gap_above": 19.7,
+     "fc": 1882,
+     "fc_ratio": 0.94
+    },
+    {
+     "f": 987.77,
+     "x": 134.6,
+     "from_end": 132.3,
+     "gap_above": 22.4,
+     "fc": 2252,
+     "fc_ratio": 0.88
+    },
+    {
+     "f": 1108.73,
+     "x": 112.3,
+     "from_end": 154.7,
+     "gap_above": null,
+     "fc": 1921,
+     "fc_ratio": 1.15
+    }
+   ]
+  }
+ },
+ {
+  "id": 4,
+  "name": "NAF en La mineur (La4), 5 trous",
+  "fund": 0,
+  "holes_notes": [
+   3,
+   5,
+   7,
+   10,
+   12
+  ],
+  "holes_d": [
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "bore": 22,
+  "wall": 3,
+  "window": [
+   6,
+   8
+  ],
+  "T": 20,
+  "expected": {
+   "c": 343.42,
+   "f0": 440.0,
+   "Cemb": 71.91,
+   "Cend": 6.75,
+   "tube": 311.0,
+   "holes": [
+    {
+     "f": 523.25,
+     "x": 214.2,
+     "from_end": 96.8,
+     "gap_above": 19.4,
+     "fc": 704,
+     "fc_ratio": 1.49
+    },
+    {
+     "f": 587.33,
+     "x": 194.8,
+     "from_end": 116.2,
+     "gap_above": 38.3,
+     "fc": 1626,
+     "fc_ratio": 0.72
+    },
+    {
+     "f": 659.26,
+     "x": 156.5,
+     "from_end": 154.5,
+     "gap_above": 42.3,
+     "fc": 1157,
+     "fc_ratio": 1.14
+    },
+    {
+     "f": 783.99,
+     "x": 114.2,
+     "from_end": 196.8,
+     "gap_above": 12.2,
+     "fc": 1101,
+     "fc_ratio": 1.42
+    },
+    {
+     "f": 880.0,
+     "x": 102.0,
+     "from_end": 209.0,
+     "gap_above": null,
+     "fc": 2048,
+     "fc_ratio": 0.86
+    }
+   ]
+  }
+ },
+ {
+  "id": 5,
+  "name": "NAF en Fa# mineur (Fa#4), 5 trous",
+  "fund": -3,
+  "holes_notes": [
+   0,
+   2,
+   4,
+   7,
+   9
+  ],
+  "holes_d": [
+   10,
+   10,
+   10,
+   10,
+   10
+  ],
+  "bore": 25,
+  "wall": 3.5,
+  "window": [
+   7,
+   9
+  ],
+  "T": 20,
+  "expected": {
+   "c": 343.42,
+   "f0": 369.99,
+   "Cemb": 82.74,
+   "Cend": 7.67,
+   "tube": 373.0,
+   "holes": [
+    {
+     "f": 440.0,
+     "x": 257.8,
+     "from_end": 115.1,
+     "gap_above": 23.4,
+     "fc": 595,
+     "fc_ratio": 1.48
+    },
+    {
+     "f": 493.88,
+     "x": 234.4,
+     "from_end": 138.6,
+     "gap_above": 45.3,
+     "fc": 1362,
+     "fc_ratio": 0.73
+    },
+    {
+     "f": 554.37,
+     "x": 189.2,
+     "from_end": 183.8,
+     "gap_above": 50.4,
+     "fc": 980,
+     "fc_ratio": 1.13
+    },
+    {
+     "f": 659.26,
+     "x": 138.8,
+     "from_end": 234.2,
+     "gap_above": 14.8,
+     "fc": 929,
+     "fc_ratio": 1.42
+    },
+    {
+     "f": 739.99,
+     "x": 124.0,
+     "from_end": 249.0,
+     "gap_above": null,
+     "fc": 1715,
+     "fc_ratio": 0.86
+    }
+   ]
+  }
+ },
+ {
+  "id": 6,
+  "name": "Flûte irlandaise en Ré (cylindre équivalent)",
+  "fund": -7,
+  "holes_notes": [
+   -5,
+   -3,
+   -2,
+   0,
+   2,
+   4
+  ],
+  "holes_d": [
+   8,
+   9,
+   7.5,
+   8,
+   9,
+   7
+  ],
+  "bore": 19,
+  "wall": 4,
+  "emb_d": 10,
+  "T": 20,
+  "expected": {
+   "c": 343.42,
+   "f0": 293.66,
+   "Cemb": 57.97,
+   "Cend": 5.83,
+   "tube": 519.8,
+   "holes": [
+    {
+     "f": 329.63,
+     "x": 421.4,
+     "from_end": 98.4,
+     "gap_above": 45.1,
+     "fc": 713,
+     "fc_ratio": 0.92
+    },
+    {
+     "f": 369.99,
+     "x": 376.3,
+     "from_end": 143.5,
+     "gap_above": 25.8,
+     "fc": 1175,
+     "fc_ratio": 0.63
+    },
+    {
+     "f": 392.0,
+     "x": 350.5,
+     "from_end": 169.4,
+     "gap_above": 52.8,
+     "fc": 1368,
+     "fc_ratio": 0.57
+    },
+    {
+     "f": 440.0,
+     "x": 297.7,
+     "from_end": 222.1,
+     "gap_above": 35.2,
+     "fc": 1002,
+     "fc_ratio": 0.88
+    },
+    {
+     "f": 493.88,
+     "x": 262.5,
+     "from_end": 257.3,
+     "gap_above": 49.0,
+     "fc": 1331,
+     "fc_ratio": 0.74
+    },
+    {
+     "f": 554.37,
+     "x": 213.5,
+     "from_end": 306.3,
+     "gap_above": null,
+     "fc": 946,
+     "fc_ratio": 1.17
+    }
+   ]
+  }
+ },
+ {
+  "id": 7,
+  "name": "Flûte baroque simplifiée en Ré, diapason 415",
+  "ref": 415,
+  "fund": -7,
+  "holes_notes": [
+   -5,
+   -3,
+   -2,
+   0,
+   2,
+   4
+  ],
+  "holes_d": [
+   6,
+   7,
+   6,
+   6.5,
+   7,
+   6
+  ],
+  "bore": 19,
+  "wall": 5,
+  "emb_d": 9,
+  "T": 20,
+  "expected": {
+   "c": 343.42,
+   "f0": 276.98,
+   "Cemb": 74.97,
+   "Cend": 5.83,
+   "tube": 538.3,
+   "holes": [
+    {
+     "f": 310.9,
+     "x": 412.5,
+     "from_end": 125.8,
+     "gap_above": 31.5,
+     "fc": 488,
+     "fc_ratio": 1.27
+    },
+    {
+     "f": 348.97,
+     "x": 381.0,
+     "from_end": 157.3,
+     "gap_above": 34.7,
+     "fc": 1120,
+     "fc_ratio": 0.62
+    },
+    {
+     "f": 369.72,
+     "x": 346.3,
+     "from_end": 192.0,
+     "gap_above": 53.4,
+     "fc": 951,
+     "fc_ratio": 0.78
+    },
+    {
+     "f": 415.0,
+     "x": 293.0,
+     "from_end": 245.3,
+     "gap_above": 36.9,
+     "fc": 815,
+     "fc_ratio": 1.02
+    },
+    {
+     "f": 465.82,
+     "x": 256.1,
+     "from_end": 282.2,
+     "gap_above": 51.5,
+     "fc": 1035,
+     "fc_ratio": 0.9
+    },
+    {
+     "f": 522.87,
+     "x": 204.6,
+     "from_end": 333.7,
+     "gap_above": null,
+     "fc": 780,
+     "fc_ratio": 1.34
+    }
+   ]
+  }
+ },
+ {
+  "id": 8,
+  "name": "Fifre en Si♭",
+  "fund": 1,
+  "holes_notes": [
+   3,
+   5,
+   6,
+   8,
+   10,
+   12
+  ],
+  "holes_d": [
+   6,
+   6.5,
+   6,
+   6,
+   6.5,
+   6
+  ],
+  "bore": 12,
+  "wall": 2.5,
+  "emb_d": 7.5,
+  "T": 20,
+  "expected": {
+   "c": 343.42,
+   "f0": 466.16,
+   "Cemb": 30.61,
+   "Cend": 3.68,
+   "tube": 333.1,
+   "holes": [
+    {
+     "f": 523.25,
+     "x": 275.9,
+     "from_end": 57.2,
+     "gap_above": 31.2,
+     "fc": 1324,
+     "fc_ratio": 0.79
+    },
+    {
+     "f": 587.33,
+     "x": 244.6,
+     "from_end": 88.4,
+     "gap_above": 13.7,
+     "fc": 1951,
+     "fc_ratio": 0.6
+    },
+    {
+     "f": 622.25,
+     "x": 231.0,
+     "from_end": 102.1,
+     "gap_above": 34.3,
+     "fc": 2792,
+     "fc_ratio": 0.45
+    },
+    {
+     "f": 698.46,
+     "x": 196.6,
+     "from_end": 136.4,
+     "gap_above": 23.6,
+     "fc": 1763,
+     "fc_ratio": 0.79
+    },
+    {
+     "f": 783.99,
+     "x": 173.0,
+     "from_end": 160.1,
+     "gap_above": 25.3,
+     "fc": 2242,
+     "fc_ratio": 0.7
+    },
+    {
+     "f": 880.0,
+     "x": 147.7,
+     "from_end": 185.4,
+     "gap_above": null,
+     "fc": 2054,
+     "fc_ratio": 0.86
+    }
+   ]
+  }
+ },
+ {
+  "id": 9,
+  "name": "Flûte bambou en Sol, perce cylindrique",
+  "fund": -2,
+  "holes_notes": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   9
+  ],
+  "holes_d": [
+   9,
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "bore": 20,
+  "wall": 3,
+  "emb_d": 10,
+  "T": 20,
+  "expected": {
+   "c": 343.42,
+   "f0": 392.0,
+   "Cemb": 50.03,
+   "Cend": 6.13,
+   "tube": 381.0,
+   "holes": [
+    {
+     "f": 440.0,
+     "x": 305.5,
+     "from_end": 75.5,
+     "gap_above": 35.7,
+     "fc": 872,
+     "fc_ratio": 1.01
+    },
+    {
+     "f": 493.88,
+     "x": 269.7,
+     "from_end": 111.2,
+     "gap_above": 8.4,
+     "fc": 1318,
+     "fc_ratio": 0.75
+    },
+    {
+     "f": 523.25,
+     "x": 261.3,
+     "from_end": 119.7,
+     "gap_above": 49.2,
+     "fc": 2710,
+     "fc_ratio": 0.39
+    },
+    {
+     "f": 587.33,
+     "x": 212.1,
+     "from_end": 168.9,
+     "gap_above": 26.7,
+     "fc": 1123,
+     "fc_ratio": 1.05
+    },
+    {
+     "f": 659.26,
+     "x": 185.4,
+     "from_end": 195.6,
+     "gap_above": 28.9,
+     "fc": 1524,
+     "fc_ratio": 0.87
+    },
+    {
+     "f": 739.99,
+     "x": 156.5,
+     "from_end": 224.5,
+     "gap_above": null,
+     "fc": 1465,
+     "fc_ratio": 1.01
+    }
+   ]
+  }
+ },
+ {
+  "id": 10,
+  "name": "Flûte bambou en Sol, perce mesurée (21→18 mm)",
+  "fund": -2,
+  "holes_notes": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   9
+  ],
+  "holes_d": [
+   9,
+   9,
+   9,
+   9,
+   9,
+   9
+  ],
+  "bore": [
+   [
+    0,
+    21
+   ],
+   [
+    150,
+    20
+   ],
+   [
+    300,
+    19
+   ],
+   [
+    450,
+    18
+   ]
+  ],
+  "wall": 3,
+  "emb_d": 10,
+  "T": 20,
+  "expected": {
+   "c": 343.42,
+   "f0": 392.0,
+   "Cemb": 53.12,
+   "Cend": 5.52,
+   "tube": 378.4,
+   "holes": [
+    {
+     "f": 440.0,
+     "x": 305.3,
+     "from_end": 73.1,
+     "gap_above": 37.6,
+     "fc": 937,
+     "fc_ratio": 0.94
+    },
+    {
+     "f": 493.88,
+     "x": 267.7,
+     "from_end": 110.7,
+     "gap_above": 9.7,
+     "fc": 1338,
+     "fc_ratio": 0.74
+    },
+    {
+     "f": 523.25,
+     "x": 258.0,
+     "from_end": 120.4,
+     "gap_above": 48.0,
+     "fc": 2622,
+     "fc_ratio": 0.4
+    },
+    {
+     "f": 587.33,
+     "x": 210.1,
+     "from_end": 168.4,
+     "gap_above": 27.7,
+     "fc": 1161,
+     "fc_ratio": 1.01
+    },
+    {
+     "f": 659.26,
+     "x": 182.3,
+     "from_end": 196.1,
+     "gap_above": 28.9,
+     "fc": 1512,
+     "fc_ratio": 0.87
+    },
+    {
+     "f": 739.99,
+     "x": 153.4,
+     "from_end": 225.0,
+     "gap_above": null,
+     "fc": 1466,
+     "fc_ratio": 1.01
+    }
+   ]
+  }
+ }
+]
