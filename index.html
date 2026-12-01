@@ -37,12 +37,15 @@
       <label>Nombre de trous <select id="nbTrous"></select></label>
       <p class="aide">Diamètre de chaque trou (mm), du plus bas (près du bout) au plus haut.</p>
       <div id="diametres" class="trous"></div>
+      <button id="proposer" type="button">Proposer la perce et les trous</button>
+      <p id="proposition" class="aide proposition" aria-live="polite"></p>
     </section>
 
     <section>
       <h2>Tube</h2>
       <label>Perce (mm) <input id="perce" type="text" inputmode="decimal"></label>
       <p class="aide">Un diamètre (ex. 19), ou pour le bambou des points « position:diamètre » mesurés depuis l'embouchure (ex. 0:21, 150:20, 300:19).</p>
+      <p id="perceConseil" class="aide"></p>
       <div class="grille">
         <label>Paroi (mm) <input id="paroi" type="number" inputmode="decimal" step="0.1"></label>
         <label>Main <select id="main"><option value="petite">Petite</option><option value="moyenne">Moyenne</option><option value="grande">Grande</option></select></label>

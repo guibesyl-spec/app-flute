@@ -2,6 +2,7 @@
 // Traduit ce que l'utilisateur saisit en paramètres du moteur, et les résultats en textes affichables.
 
 import { gammes } from '../config/gammes.js';
+import { proposerPerce, proposerDiametres } from '../moteur/index.js';
 
 // Noms des notes à partir de Do (pour les menus).
 export const toniques = ['Do', 'Do#', 'Ré', 'Ré#', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'La#', 'Si'];
@@ -91,3 +92,32 @@ export function ajusterDiametres(diametres, nb) {
 
 // Nombre au format français, une décimale : 212.63 → « 212,6 ».
 export const mm = (x) => (x === null || x === undefined ? '—' : x.toFixed(1).replace('.', ','));
+
+// Perce conseillée pour la saisie en cours (type, tonalité, octave, diapason), en mm.
+export function perceConseillee(saisie) {
+  return proposerPerce(saisie.type, demiTonsDepuisLa(saisie.tonique, Number(saisie.octave)), Number(saisie.diapason));
+}
+
+// Bouton « Proposer les diamètres » : propose la perce (si le tube est donné par un seul diamètre),
+// puis les diamètres des trous pour ce tube. Renvoie la nouvelle saisie et un message à afficher.
+// Une perce mesurée en plusieurs points (bambou) est gardée telle quelle : ce sont des mesures réelles.
+export function appliquerProposition(saisie) {
+  const nouvelle = structuredClone(saisie);
+  const perceMesuree = String(saisie.perce).includes(':');
+  const morceaux = [];
+  if (!perceMesuree) {
+    const b = perceConseillee(saisie);
+    nouvelle.perce = String(b).replace('.', ',');
+    morceaux.push(`Perce ${mm(b)} mm.`);
+  } else {
+    morceaux.push('Perce mesurée gardée.');
+  }
+  const { diametres, resultat } = proposerDiametres(parametresDeLaSaisie(nouvelle));
+  nouvelle.diametres = diametres;
+  morceaux.push(`Trous (du bas vers le haut) : ${diametres.map(mm).join(' / ')} mm.`);
+  const restants = resultat.trous.filter((t) => t.statut !== 'vert').length;
+  morceaux.push(restants
+    ? `${restants} trou(s) encore à surveiller : voir les messages sous le tableau (souvent l'écart des doigts, que le diamètre seul ne règle pas).`
+    : 'Tous les trous sont au vert.');
+  return { saisie: nouvelle, message: morceaux.join(' ') };
+}

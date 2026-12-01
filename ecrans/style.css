@@ -43,4 +43,6 @@ tr.messages td p.rouge-t { color: var(--rouge); } tr.messages td p.orange-t { co
 .projets li span { flex: 1; overflow-wrap: anywhere; }
 .aide { font-size: 0.85rem; color: var(--doux); margin: -4px 0 10px; }
 .cache { display: none; }
+#proposer { margin-top: 12px; }
+.proposition:not(:empty) { margin: 8px 0 0; padding: 8px 10px; border-left: 4px solid var(--accent); color: var(--texte); }
 button:disabled { opacity: 0.4; cursor: not-allowed; }

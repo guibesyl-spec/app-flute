@@ -35,4 +35,29 @@ export const constantes = {
 
   // Position de départ (mm depuis l'embouchure) pour lire la perce au premier passage, avant de connaître les trous.
   positionDepartPerce: 200,
+
+  // ---------- Proposition automatique des diamètres (perce et trous) ----------
+
+  // Perce proposée : perce de la flûte de référence du type × (f_référence / f_voulue) ^ exposantPerce.
+  // 0,5 = la perce suit la racine carrée de la longueur : règle d'atelier, à confirmer sur de vraies flûtes.
+  // (Les cas 4 et 5 de la section 7, NAF en La et en Fa#, suggèrent plutôt 0,7.)
+  exposantPerce: 0.5,
+  // La perce proposée est arrondie à ce pas (mm), comme les tubes et les mèches de perçage courants.
+  pasPerce: 0.5,
+
+  // Plus gros trou qu'un doigt bouche bien (mm). Ordre de grandeur des plus grands trous de flûte irlandaise
+  // type Pratten (environ 11 mm). À confirmer à l'atelier.
+  diametreMaxDoigt: 11,
+
+  // Nombre de passages sur les trous pour affiner la proposition des diamètres (chaque passage essaie tous les forets).
+  passesProposition: 4,
+
+  // Poids des défauts pour choisir les diamètres proposés (plus c'est grand, plus le défaut est évité).
+  // Choix de réglage (pas de source) : un trou impossible compte bien plus qu'un écart de doigts.
+  poidsTrouImpossible: 1000, // trou trop petit ou impossible à placer
+  poidsCoupure: 100, // par unité de 2f/f_c au-dessus du seuil orange
+  poidsCoupureRouge: 1000, // en plus, par unité de 2f/f_c au-dessus de 1
+  poidsMain: 2, // par mm d'écart entre trous au-dessus du seuil orange
+  poidsMainRouge: 10, // en plus, par mm au-dessus de l'écart max de la main
+  poidsRapportConseille: 10, // par unité d'écart au rapport trou/perce conseillé du type
 };
